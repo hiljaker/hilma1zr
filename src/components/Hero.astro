@@ -1,0 +1,390 @@
+---
+import { Picture } from 'astro:assets';
+import paymaneLanding from '../assets/work/paymane-landing.png';
+import forsettiDashboard from '../assets/work/forsetti-dashboard.png';
+import { profile } from '../data/profile';
+import { localePath, otherLocale, type Locale } from '../i18n';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const targetLocale = otherLocale(locale);
+const targetPath = localePath(targetLocale);
+---
+
+<section class="hero on-dark" id="top" aria-labelledby="hero-title">
+  <nav class="menu" data-ts-menu={t.a11y.menu} aria-label={t.a11y.primaryNav}>
+    <a href="#top" rel="home" aria-label={`${t.nav.home}, ${t.nav.homeAria}`}>{t.nav.home}</a>
+    <a href="#work">{t.nav.work}</a>
+    <a href="#experience">{t.nav.experience}</a>
+    <a href="#toolkit">{t.nav.toolkit}</a>
+    <a href="#contact">{t.nav.contact}</a>
+    <a
+      href={targetPath}
+      data-ts-keep
+      data-lang-target={targetPath}
+      hreflang={targetLocale}
+      lang={targetLocale}>{t.nav.switchLabel}</a
+    >
+  </nav>
+
+  <div class="work">
+    <a class="shot-link" href="#paymanesaymane">
+      <span class="shot-frame">
+        <Picture
+          src={paymaneLanding}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[480, 720, 1040, 1440]}
+          sizes="(max-width: 900px) calc(100vw - 2.5rem), 40vw"
+          alt={t.hero.paymane.alt}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </span>
+      <span class="shot-cap">
+        <span class="shot-name">{t.hero.paymane.name}</span>
+        <span class="shot-kind">{t.hero.paymane.kind}</span>
+      </span>
+    </a>
+  </div>
+
+  <div class="other">
+    <a class="shot-link" href="#forsetti">
+      <span class="shot-frame">
+        <Picture
+          src={forsettiDashboard}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[320, 480, 720, 960]}
+          sizes="(max-width: 900px) 40vw, 34rem"
+          alt={t.hero.forsetti.alt}
+          loading="eager"
+        />
+      </span>
+      <span class="shot-cap">
+        <span class="shot-name">{t.hero.forsetti.name}</span>
+        <span class="shot-kind">{t.hero.forsetti.kind}</span>
+      </span>
+    </a>
+  </div>
+
+  <h1 class="title" id="hero-title">{profile.name}</h1>
+
+  <div class="context">
+    <h2 class="offer">{t.hero.offer}</h2>
+    <p class="lead">{t.hero.lead}</p>
+    <div class="actions">
+      <a class="btn btn--accent" href="#work">{t.hero.primaryCta}</a>
+      <a class="btn btn--outline-light" href={profile.cvPath} download={profile.cvFileName}>
+        {t.hero.secondaryCta}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    box-sizing: border-box;
+    display: grid;
+    isolation: isolate;
+    min-block-size: min(96svh, 78vw);
+    padding: clamp(1.25rem, 3.8vw, 4.25rem);
+    gap: clamp(1rem, 1.6vw, 1.75rem) clamp(1rem, 1.9vw, 2.5rem);
+    align-items: center;
+    grid-template-columns: 5fr 1fr 4fr 2fr;
+    grid-template-rows: auto 1fr auto auto;
+    grid-template-areas:
+      'menu . other other'
+      'work . other other'
+      'work . title title'
+      'work . context context';
+    overflow: clip;
+    background: var(--ink);
+    color: var(--light);
+    --focus: var(--accent-on-dark);
+  }
+
+  .hero > * {
+    min-inline-size: 0;
+  }
+
+  .menu {
+    grid-area: menu;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    align-self: start;
+    justify-self: start;
+    gap: 0.3rem 1.35rem;
+    font-size: clamp(0.95rem, 0.8rem + 0.3vw, 1.125rem);
+    font-weight: 500;
+    line-height: 1.25;
+  }
+
+  .menu > a,
+  .menu > .ts-routes:not([popover]) > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2rem;
+    text-decoration: none;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .menu > a:hover,
+  .menu > .ts-routes:not([popover]) > a:hover {
+    color: var(--accent-on-dark);
+  }
+
+  .menu > a[rel~='home'] {
+    max-inline-size: 11em;
+    margin-bottom: 0.55rem;
+    font-size: clamp(1rem, 0.9rem + 0.25vw, 1.2rem);
+    font-weight: 680;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .menu :global(.ts-fold) {
+    flex: none;
+  }
+
+  .menu :global(.ts-routes[popover]) {
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+  }
+
+  .work {
+    grid-area: work;
+    align-self: end;
+    justify-self: stretch;
+    max-inline-size: 100%;
+  }
+
+  .other {
+    grid-area: other;
+    align-self: start;
+    justify-self: start;
+    inline-size: min(100%, 34rem);
+  }
+
+  .shot-link {
+    display: block;
+    border-radius: var(--radius-m);
+    text-decoration: none;
+  }
+
+  .shot-frame {
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius-m);
+    background: var(--paper-raised);
+    box-shadow: 0 0 0 1px rgba(245, 243, 237, 0.16);
+    transition:
+      transform 0.45s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
+  }
+
+  .shot-frame :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .shot-link:hover .shot-frame {
+    transform: translateY(-4px);
+    box-shadow: 0 0 0 1px var(--accent-on-dark);
+  }
+
+  .shot-cap {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 0.7rem;
+    padding-top: 0.65rem;
+    font-size: 0.92rem;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .shot-name {
+    color: var(--light);
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    transition: color 0.2s var(--ease-out);
+  }
+
+  .shot-link:hover .shot-name {
+    color: var(--accent-on-dark);
+  }
+
+  .shot-kind {
+    color: var(--light-muted);
+    font-size: 0.85rem;
+  }
+
+  .title {
+    grid-area: title;
+    align-self: end;
+    margin: 0;
+    color: var(--light);
+    font-size: clamp(2.2rem, 4.9vw, 6.6rem);
+    font-weight: 640;
+    line-height: 0.96;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+  }
+
+  .context {
+    grid-area: context;
+    display: grid;
+    align-self: start;
+    gap: 0.85rem;
+    max-inline-size: 37rem;
+  }
+
+  .offer {
+    color: var(--light);
+    font-size: clamp(1.35rem, 1.85vw, 2rem);
+    font-weight: 590;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-inline-size: 56ch;
+    color: var(--light-muted);
+    font-size: clamp(0.98rem, 1.05vw, 1.0625rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    margin-top: 0.2rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .menu,
+    .title,
+    .context {
+      animation: hero-in 0.72s var(--ease-out) both;
+    }
+
+    .title {
+      animation-delay: 60ms;
+    }
+
+    .context {
+      animation-delay: 120ms;
+    }
+  }
+
+  @keyframes hero-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      min-block-size: auto;
+      padding: clamp(1.1rem, 4vw, 2rem);
+      gap: 1.1rem 1rem;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      grid-template-rows: auto auto auto auto;
+      grid-template-areas:
+        'menu menu'
+        'title other'
+        'context context'
+        'work work';
+    }
+
+    .menu {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      justify-self: stretch;
+      inline-size: 100%;
+      gap: 0.25rem 0.9rem;
+    }
+
+    .menu > a[rel~='home'] {
+      max-inline-size: none;
+      margin-bottom: 0;
+      font-size: 1rem;
+    }
+
+    .title {
+      align-self: start;
+      max-inline-size: 6.2em;
+      font-size: min(clamp(2.4rem, 9.2vw, 5rem), 9vw);
+      line-height: 0.95;
+      letter-spacing: -0.05em;
+    }
+
+    .other {
+      align-self: start;
+      justify-self: stretch;
+      inline-size: 100%;
+    }
+
+    .other .shot-kind {
+      display: none;
+    }
+
+    .other .shot-cap {
+      padding-top: 0.45rem;
+      font-size: 0.8125rem;
+    }
+
+    .context {
+      max-inline-size: 100%;
+      gap: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .offer {
+      max-inline-size: 22ch;
+      font-size: min(clamp(1.4rem, 4.8vw, 2.2rem), 8vw);
+    }
+
+    .lead {
+      max-inline-size: 48ch;
+    }
+
+    .work {
+      margin-top: 0.4rem;
+    }
+
+    .work .shot-cap {
+      padding-top: 0.55rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .actions .btn {
+      flex: 1 1 auto;
+    }
+  }
+</style>

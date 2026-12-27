@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import HomePage from '../../views/HomePage.astro';
+import { getDictionary } from '../../i18n';
+
+const locale = 'id' as const;
+const t = getDictionary(locale);
+---
+
+<BaseLayout locale={locale} title={t.meta.title} description={t.meta.description} ogAlt={t.meta.ogAlt}>
+  <HomePage locale={locale} t={t} />
+</BaseLayout>

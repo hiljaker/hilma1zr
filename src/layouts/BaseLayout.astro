@@ -1,0 +1,64 @@
+---
+import '../styles/menu.css';
+import '../styles/global.css';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  ogAlt: string;
+}
+
+const { locale, title, description, ogAlt } = Astro.props;
+const t = getDictionary(locale);
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site) : undefined;
+const enUrl = site ? new URL('/', site) : undefined;
+const idUrl = site ? new URL('/id/', site) : undefined;
+const ogImage = site ? new URL('/og.png', site) : undefined;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Hilmawan Zaky Rukmana" />
+    <meta name="theme-color" content="#141613" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/public-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {enUrl && <link rel="alternate" hreflang="en" href={enUrl} />}
+    {idUrl && <link rel="alternate" hreflang="id" href={idUrl} />}
+    {enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content={locale === 'id' ? 'id_ID' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'id' ? 'en_US' : 'id_ID'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    {ogImage && <meta property="og:image:alt" content={ogAlt} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <script is:inline src="/scripts/menu.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.a11y.skip}</a>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

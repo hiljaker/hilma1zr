@@ -1,0 +1,281 @@
+---
+import type { Dictionary } from '../../i18n/en';
+
+interface Props {
+  diagram: Dictionary['paymane']['diagram'];
+}
+
+const { diagram } = Astro.props;
+---
+
+<figure class="budget-flow" data-reveal data-draw>
+  <figcaption class="diagram-head">
+    <h3 class="diagram-title">{diagram.heading}</h3>
+    <p class="diagram-caption">{diagram.caption}</p>
+  </figcaption>
+
+  <div class="flow-board" role="group" aria-label={diagram.boardAria}>
+    <div class="flow-engine">
+      <div class="flow-box flow-inputs">
+        <p class="box-label">{diagram.inputsTitle}</p>
+        <ul class="input-list">
+          {diagram.inputs.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <svg viewBox="0 0 48 16" fill="none">
+          <path class="flow-line" pathLength="1" d="M0 8h42M35 2l7 6-7 6"></path>
+        </svg>
+      </div>
+
+      <div class="flow-box flow-core">
+        <p class="core-title">{diagram.engineTitle}</p>
+        <ul class="core-steps">
+          {diagram.engineSteps.map((step) => <li>{step}</li>)}
+        </ul>
+      </div>
+
+      <div class="flow-arrow" aria-hidden="true">
+        <svg viewBox="0 0 48 16" fill="none" style="--draw-delay: 240ms">
+          <path class="flow-line" pathLength="1" d="M0 8h42M35 2l7 6-7 6"></path>
+        </svg>
+      </div>
+
+      <div class="flow-box flow-output">
+        <p class="output-title">{diagram.outputTitle}</p>
+        <p class="out-note">{diagram.outputNote}</p>
+      </div>
+    </div>
+
+    <div class="flow-offline">
+      <p class="box-label">{diagram.queueTitle}</p>
+      <ol class="queue-steps">
+        {diagram.queueSteps.map((step) => <li>{step}</li>)}
+      </ol>
+      <p class="queue-note">{diagram.queueNote}</p>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .budget-flow {
+    margin: 0;
+  }
+
+  .diagram-head {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .diagram-title {
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .diagram-caption {
+    max-inline-size: 62ch;
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .flow-board {
+    display: grid;
+    gap: clamp(1.25rem, 2vw, 1.75rem);
+    padding: min(clamp(1rem, 2vw, 2rem), 5vw);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    background: var(--paper-raised);
+  }
+
+  .flow-engine {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 2.75rem minmax(0, 1.1fr) 2.75rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.25rem;
+  }
+
+  .flow-box {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    padding: min(clamp(1rem, 1.5vw, 1.35rem), 4vw);
+    border-radius: 4px;
+  }
+
+  .box-label {
+    color: var(--muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .flow-inputs {
+    gap: 0.85rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+
+  .input-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 1.02rem;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+
+  .input-list li {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .input-list li::before {
+    content: '';
+    flex: none;
+    inline-size: 0.4rem;
+    block-size: 0.4rem;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translateY(-0.08em);
+  }
+
+  .flow-core {
+    gap: 0.7rem;
+    background: var(--ink);
+    color: var(--light);
+  }
+
+  .core-title {
+    font-size: clamp(1.15rem, 1.45vw, 1.4rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .core-steps {
+    color: var(--light-muted);
+    font-size: 0.92rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .core-steps li + li::before {
+    content: '/';
+    margin-inline: 0.4rem;
+    color: var(--accent-on-dark);
+  }
+
+  .flow-output {
+    justify-content: space-between;
+    gap: 0.9rem;
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .output-title {
+    font-size: clamp(1.45rem, 2.1vw, 2.1rem);
+    font-weight: 680;
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .out-note {
+    max-inline-size: 26ch;
+    font-size: 0.92rem;
+    font-weight: 480;
+    line-height: 1.4;
+  }
+
+  .flow-arrow {
+    display: grid;
+    place-items: center;
+    align-self: center;
+  }
+
+  .flow-arrow svg {
+    inline-size: 100%;
+    max-inline-size: 2.5rem;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .flow-arrow path {
+    stroke: var(--accent-on-light);
+    stroke-width: 2;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .flow-offline {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+    padding-top: clamp(1.1rem, 1.7vw, 1.5rem);
+    border-top: 1px dashed var(--line-strong);
+  }
+
+  .queue-steps {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.3rem 0;
+    font-size: 0.98rem;
+    font-weight: 570;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .queue-steps li {
+    display: inline-flex;
+    align-items: baseline;
+    max-inline-size: 100%;
+  }
+
+  .queue-steps li:not(:last-child)::after {
+    content: '→';
+    margin-inline: 0.55rem;
+    color: var(--accent-on-light);
+    font-weight: 600;
+  }
+
+  .queue-note {
+    max-inline-size: 58ch;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 700px) {
+    .flow-engine {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+
+    .flow-arrow {
+      min-block-size: 2.35rem;
+    }
+
+    .flow-arrow svg {
+      inline-size: 2.35rem;
+      transform: rotate(90deg);
+    }
+
+    .out-note {
+      max-inline-size: 34ch;
+    }
+  }
+</style>

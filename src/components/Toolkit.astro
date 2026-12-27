@@ -1,0 +1,119 @@
+---
+import { profile } from '../data/profile';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+---
+
+<section id="toolkit" class="section toolkit" aria-labelledby="toolkit-title">
+  <div class="wrap toolkit-layout">
+    <div class="toolkit-head" data-reveal>
+      <h2 id="toolkit-title" class="section-title">{t.toolkit.heading}</h2>
+      <p class="section-lead">{t.toolkit.lead}</p>
+    </div>
+
+    <dl class="skill-groups">
+      {
+        profile.skills.map((group) => (
+          <div class="skill-group" data-reveal>
+            <dt>{t.toolkit.groups[group.id]}</dt>
+            <dd>
+              <ul class="skill-list">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .toolkit {
+    padding-block: clamp(4.25rem, 7vw, 7rem);
+  }
+
+  .toolkit-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+    gap: clamp(2rem, 5vw, 5.5rem);
+    align-items: start;
+  }
+
+  .toolkit-head {
+    position: sticky;
+    top: 2.5rem;
+    display: grid;
+    gap: 1.25rem;
+    align-self: start;
+  }
+
+  .toolkit-head .section-title {
+    font-size: clamp(2.35rem, 4.2vw, 4.4rem);
+  }
+
+  .skill-groups {
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .skill-group {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.6fr);
+    gap: 0.5rem 1.5rem;
+    padding-block: clamp(1rem, 1.7vw, 1.4rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .skill-group dt {
+    padding-top: 0.1rem;
+    font-size: 0.95rem;
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--ink-soft);
+    font-size: clamp(1rem, 1.15vw, 1.08rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .skill-list li {
+    display: inline;
+  }
+
+  .skill-list li:not(:last-child)::after {
+    content: '·';
+    margin-inline: 0.45rem;
+    color: var(--accent-on-light);
+  }
+
+  @media (max-width: 900px) {
+    .toolkit-layout {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.25rem;
+    }
+
+    .toolkit-head {
+      position: static;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .skill-group {
+      grid-template-columns: minmax(0, 30%) minmax(0, 1fr);
+      gap: 0.5rem 1rem;
+    }
+  }
+</style>

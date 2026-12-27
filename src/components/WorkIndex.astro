@@ -1,0 +1,177 @@
+---
+import { profile } from '../data/profile';
+import { formatMonthYear, type Locale } from '../i18n';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const rows = [
+  {
+    id: 'paymanesaymane',
+    name: profile.projects.paymane.name,
+    period: profile.projects.paymane.period,
+    copy: t.workIndex.rows.paymane,
+  },
+  {
+    id: 'forsetti',
+    name: profile.projects.forsetti.name,
+    period: profile.projects.forsetti.period,
+    copy: t.workIndex.rows.forsetti,
+  },
+];
+---
+
+<section id="work" class="section work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="section-head" data-reveal>
+      <h2 id="work-title" class="section-title">{t.workIndex.heading}</h2>
+      <p class="section-lead">{t.workIndex.lead}</p>
+    </div>
+
+    <ol class="work-list">
+      {
+        rows.map((row, index) => (
+          <li class="work-row" data-reveal style={`--reveal-delay: ${index * 70}ms`}>
+            <div class="work-summary">
+              <h3 class="work-name">{row.name}</h3>
+              <p class="work-domain">
+                {row.copy.domain} <span aria-hidden="true">·</span>{' '}
+                <span class="work-period">{formatMonthYear(row.period, locale)}</span>
+              </p>
+            </div>
+
+            <dl class="work-facts">
+              <div>
+                <dt class="small-label">{t.workIndex.labels.stack}</dt>
+                <dd>{row.copy.stack}</dd>
+              </div>
+              <div>
+                <dt class="small-label">{t.workIndex.labels.proof}</dt>
+                <dd>{row.copy.proof}</dd>
+              </div>
+            </dl>
+
+            <a class="row-link" href={`#${row.id}`}>
+              {row.copy.link}<span class="sr-only">: {row.name}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .work {
+    padding-block: clamp(4rem, 6.5vw, 6.5rem) clamp(3rem, 5vw, 4rem);
+  }
+
+  .work-list {
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .work-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.65fr) auto;
+    gap: 1rem clamp(1.5rem, 3vw, 3.5rem);
+    align-items: center;
+    padding-block: clamp(1.5rem, 2.4vw, 2.25rem);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .work-name {
+    font-size: clamp(1.55rem, 2.4vw, 2.25rem);
+    font-weight: 650;
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+
+  .work-domain {
+    margin-top: 0.4rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .work-period {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .work-facts {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.25fr);
+    gap: 1rem 1.75rem;
+  }
+
+  .work-facts dt {
+    margin-bottom: 0.3rem;
+  }
+
+  .work-facts dd {
+    font-size: clamp(0.98rem, 1.1vw, 1.08rem);
+    line-height: 1.4;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .row-link {
+    justify-self: end;
+    color: var(--ink);
+    font-size: 0.96rem;
+    font-weight: 640;
+    line-height: 1.25;
+    text-align: right;
+    text-decoration: underline;
+    text-decoration-color: var(--accent-on-light);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.28em;
+    transition:
+      color 0.2s var(--ease-out),
+      text-decoration-thickness 0.2s var(--ease-out);
+  }
+
+  .row-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .row-link:focus-visible {
+    outline: none;
+  }
+
+  .row-link:focus-visible::after {
+    outline: 2px solid var(--focus);
+    outline-offset: -3px;
+  }
+
+  .work-row:hover .row-link {
+    color: var(--accent-on-light);
+    text-decoration-thickness: 2px;
+  }
+
+  @media (max-width: 900px) {
+    .work-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.1rem;
+    }
+
+    .row-link {
+      justify-self: start;
+      text-align: left;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .work-facts {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.9rem;
+    }
+  }
+</style>

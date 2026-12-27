@@ -1,0 +1,239 @@
+---
+import { profile } from '../data/profile';
+import type { Dictionary } from '../i18n/en';
+
+interface Props {
+  t: Dictionary;
+}
+
+const { t } = Astro.props;
+const copy = t.contact;
+---
+
+<section id="contact" class="section contact" aria-labelledby="contact-title">
+  <div class="wrap contact-grid">
+    <div class="contact-main" data-reveal>
+      <h2 id="contact-title" class="section-title contact-title">{copy.heading}</h2>
+      <p class="section-lead contact-lead">{copy.lead}</p>
+
+      <div class="email-block">
+        <a class="email-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+        <div class="email-tools copy-tool">
+          <button
+            class="btn btn--outline"
+            type="button"
+            data-copy-email={profile.email}
+            data-idle-label={copy.copy}
+            data-copied-label={copy.copied}
+            data-copy-error={copy.copyError}
+          >
+            {copy.copy}
+          </button>
+          <span class="copy-status" role="status" aria-live="polite" data-copy-status></span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="contact-aside" data-reveal style="--reveal-delay: 90ms">
+      <dl class="contact-facts">
+        <div>
+          <dt class="small-label">{copy.locationLabel}</dt>
+          <dd>{copy.locationValue}</dd>
+        </div>
+        <div>
+          <dt class="small-label">{copy.elsewhereLabel}</dt>
+          <dd class="profile-links">
+            <a
+              class="text-link"
+              href={profile.links.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn <span class="sr-only">&nbsp;{t.a11y.externalSr}</span>
+            </a>
+            <a
+              class="text-link"
+              href={profile.links.github}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              GitHub <span class="sr-only">&nbsp;{t.a11y.externalSr}</span>
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      <div class="cv-box">
+        <div>
+          <p class="small-label">{copy.cvLabel}</p>
+          <p class="cv-note">{copy.cvNote}</p>
+        </div>
+        <a class="btn btn--dark" href={profile.cvPath} download={profile.cvFileName}>
+          {copy.cvCta}
+        </a>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-block: clamp(4.5rem, 8vw, 8rem);
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+    gap: clamp(2.5rem, 5vw, 5.5rem);
+    align-items: start;
+  }
+
+  .contact-title {
+    max-inline-size: 13ch;
+    font-size: clamp(2.6rem, 5.6vw, 5.6rem);
+  }
+
+  .contact-lead {
+    max-inline-size: 40ch;
+    margin-top: 1.25rem;
+  }
+
+  .email-block {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .email-link {
+    justify-self: start;
+    color: var(--ink);
+    font-size: clamp(1.55rem, 3.9vw, 3.8rem);
+    font-weight: 640;
+    line-height: 1.02;
+    letter-spacing: -0.045em;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: clamp(1px, 0.05em, 3px);
+    text-underline-offset: 0.14em;
+    overflow-wrap: anywhere;
+    transition:
+      color 0.2s var(--ease-out),
+      text-decoration-color 0.2s var(--ease-out);
+  }
+
+  .email-link:hover {
+    color: var(--accent-on-light);
+    text-decoration-color: var(--ink);
+  }
+
+  .copy-tool {
+    display: none;
+  }
+
+  :global(.js) .copy-tool {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+  }
+
+  .copy-status {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+
+  .contact-aside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+    align-content: start;
+    min-inline-size: 0;
+    padding-top: clamp(0.5rem, 1.8vw, 1.25rem);
+  }
+
+  .contact-facts {
+    min-inline-size: 0;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .contact-facts > div {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .contact-facts dt {
+    overflow-wrap: anywhere;
+  }
+
+  .contact-facts dd {
+    min-inline-size: 0;
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .profile-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+
+  .profile-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.4rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-box {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: clamp(1.25rem, 2vw, 1.6rem);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    background: var(--paper-raised);
+  }
+
+  .cv-note {
+    margin-top: 0.25rem;
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+
+  @media (pointer: coarse) {
+    .profile-links a {
+      min-block-size: 2.75rem;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 2.5rem;
+    }
+
+    .contact-title {
+      max-inline-size: 15ch;
+      font-size: min(clamp(2.6rem, 5.6vw, 5.6rem), 12vw);
+    }
+
+    .contact-aside {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .contact-facts > div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+  }
+</style>

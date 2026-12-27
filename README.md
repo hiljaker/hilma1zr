@@ -1,0 +1,129 @@
+# Web CV — Hilmawan Zaky Rukmana
+
+Web CV dua bahasa yang menampilkan pengalaman kerja dan dua studi kasus utama, **PayManeSayMane** dan **FORSETTI**. Dibangun dengan Astro sebagai situs statis: tanpa framework UI, tanpa CMS, dan tanpa backend.
+
+- English: `/`
+- Bahasa Indonesia: `/id/`
+
+## Menjalankan
+
+Butuh Node.js `>=22.23.4`.
+
+```sh
+npm install
+npm run dev       # http://localhost:4321
+npm run check     # astro check
+npm run build     # hasil statis di dist/
+npm run preview   # http://localhost:4321
+```
+
+Port `4321` dipakai agar tidak bentrok dengan preview lokal PayManeSayMane (`3001`) dan FORSETTI (`3000`).
+
+### Deploy
+
+Output statis ada di `dist/`. Untuk Vercel atau host statis lain, jalankan `npm run build`.
+
+Set `SITE_URL` saat build untuk mengaktifkan canonical, `hreflang`, `og:url`, dan `og:image`:
+
+```sh
+SITE_URL='https://domain-anda.com' npm run build
+```
+
+Tanpa `SITE_URL`, halaman tetap terbangun normal; hanya tag yang butuh URL absolut yang dilewati. `public/og.png` adalah kartu 1200 × 630 yang dipakai ketika `SITE_URL` tersedia.
+
+## Struktur
+
+```text
+public/
+  cv/                  PDF CV asli
+  fonts/               Public Sans variable + lisensi OFL
+  og.png               kartu berbagi 1200 × 630
+  scripts/menu.js      menu lipat untuk layar sempit (progressive enhancement)
+src/
+  assets/work/         screenshot produk sumber (dioptimalkan oleh Astro)
+  components/          section halaman + graphics/ untuk diagram
+  data/profile.ts      fakta netral bahasa: URL, stack, tanggal, skill
+  i18n/en.ts           kamus Inggris sekaligus sumber tipe Dictionary
+  i18n/id.ts           kamus Indonesia, dicek dengan satisfies Dictionary
+  layouts/BaseLayout.astro
+  pages/               rute EN dan ID
+  scripts/site.ts      reveal, gambar garis diagram, salin email, anchor bahasa
+  styles/              token, reset, komponen global, menu.css
+  views/HomePage.astro komposisi section yang dipakai kedua locale
+```
+
+## Konten dan dua bahasa
+
+- `src/data/profile.ts` menyimpan fakta yang tidak diterjemahkan: tautan, tech stack, tanggal `YYYY-MM`, nama produk, dan daftar skill.
+- `src/i18n/en.ts` adalah sumber tipe `Dictionary`. `src/i18n/id.ts` memakai `satisfies Dictionary`, jadi kunci yang hilang atau berlebih ketahuan saat `npm run check`.
+- Tanggal diformat dengan `Intl.DateTimeFormat`: `Dec 2026` menjadi `Des 2026`, `May 2022` menjadi `Mei 2022`. Tanggal mengikuti CV apa adanya.
+- Anchor ID (`#work`, `#experience`, `#toolkit`, `#credentials`, `#contact`) sama di kedua locale. Tombol bahasa mempertahankan hash saat ini lewat `site.ts`; tanpa JavaScript tombol tetap berfungsi tetapi membuka bagian atas halaman tujuan.
+- Klaim di halaman hanya berasal dari CV. Tidak ada angka, testimoni, atau hasil baru yang ditambahkan.
+
+Untuk mengubah teks, edit kedua kamus. Untuk mengubah fakta, edit `profile.ts` lalu periksa teks yang mengutip fakta tersebut di kamus.
+
+## Screenshot produk
+
+Screenshot diambil dari preview lokal pada 27 Desember 2026, viewport 1440 × 900 dengan pixel ratio 2:
+
+- PayManeSayMane dari `http://localhost:3001/` dan `/dashboard` (login demo dari README repo).
+- FORSETTI dari `http://localhost:3000/` setelah login demo dari README repo.
+
+Sumber ada di `src/assets/work/`:
+
+| File | Dipakai di |
+| --- | --- |
+| `paymane-landing.png` | hero |
+| `paymane-dashboard.png` | studi kasus PayManeSayMane |
+| `forsetti-dashboard.png` | hero dan studi kasus FORSETTI |
+
+Astro mengubahnya menjadi AVIF/WebP responsif saat build. Jika UI produk berubah, ganti file PNG dengan nama yang sama, lalu perbarui teks caption di kamus (misalnya bulan pengambilan gambar). Jangan mengambil screenshot yang memuat data pribadi atau kredensial; data di screenshot saat ini berasal dari workspace demo.
+
+Diagram di `src/components/graphics/` dibuat dengan HTML/CSS dan SVG, bukan gambar, sehingga teksnya tetap terbaca dan bisa disusun ulang di mobile.
+
+## Status tautan (27 Desember 2026)
+
+Tautan yang dipakai di halaman:
+
+- `https://paymanesaymane.vercel.app/` — 200
+- `https://github.com/hiljaker/paymanesaymane` — 200
+- `https://github.com/hiljaker/forsetti` — 200
+- `https://github.com/hiljaker` — 200
+- `https://purwadhika.com` — 200
+- `https://college.purwadhika.com` — 200
+- Sertifikat Purwadhika (Google Drive) — 200
+- Verifikasi Coursera untuk dua kursus Go — 200
+- `https://www.linkedin.com/in/hilmawanzr` — dibiarkan; LinkedIn membalas `999` ke `curl` (bot protection), jadi tidak bisa diverifikasi lewat CLI.
+
+Dua tautan dari CV tidak dijadikan tautan aktif karena bermasalah saat diperiksa:
+
+- **FORSETTI live app** (`https://forsetti.vercel.app/`) membalas HTTP 500 di `/login` dengan pesan bahwa API atau sesi bermasalah. Tombol live disembunyikan; tombol utama studi kasus FORSETTI adalah **View source**. Untuk mengaktifkan kembali, isi `live` di `profile.projects.forsetti` dengan URL tersebut; tombol akan muncul otomatis.
+- **`pcn.purwadhika.com`** dan **`corporate.purwadhika.com`** tidak menjawab DNS. Keduanya tetap terdaftar sebagai produk di bagian pengalaman, tetapi dirender sebagai teks tanpa tautan. Isi `url` di `profile.products` jika domainnya aktif kembali.
+
+## Aksesibilitas dan perilaku
+
+- Skip link, heading berurutan, landmark, dan fokus keyboard terlihat.
+- Menu mobile memakai Popover API: bisa dibuka dengan Enter/Space, ditutup dengan Escape atau klik di luar, dan mengembalikan fokus ke tombol.
+- Semua konten tetap tampil tanpa JavaScript. Tombol salin email hanya muncul saat JavaScript aktif.
+- Animasi memakai `prefers-reduced-motion`; tanpa JavaScript, garis diagram langsung tampil.
+- Salin email memakai Clipboard API dan mengumumkan hasil lewat `aria-live`; bila gagal, alamat tetap bisa dipilih manual.
+- Tidak ada nomor telepon di halaman. Nomor telepon tetap ada di PDF CV asli yang diunduh; salinan PDF di `public/cv/` identik dengan lampiran (`sha256 30e13ae1…3124b38`).
+
+## Verifikasi yang sudah dijalankan
+
+- `npm run check`: 0 error, 0 warning, 0 hint.
+- `npm run build`: 2 halaman statis.
+- axe-core (EN dan ID, 1440 dan 390): 0 violation.
+- Lighthouse mobile lokal (EN dan ID, 27 Desember 2026): Performance 100, Accessibility 100, Best Practices 100, SEO 100. LCP 1,2 dtk, CLS 0.
+- Pemeriksaan layout 320–1920 px di kedua locale: tidak ada overflow horizontal, gambar termuat, anchor internal valid, tidak ada ID ganda.
+- Reflow 320 px dengan ukuran font root 20 px dan 32 px: tidak ada overflow horizontal.
+- Uji manual keyboard, menu mobile, ganti bahasa dengan hash, salin email, reduced motion, dan tanpa JavaScript.
+
+Skor dan hasil di atas berasal dari build lokal; angka Lighthouse bisa berbeda tergantung jaringan dan mesin.
+
+## Catatan dan batasan
+
+- Satu halaman panjang, tanpa halaman studi kasus terpisah, dark mode, form kontak, analytics, atau CMS.
+- Halaman Indonesia mengunduh PDF CV berbahasa Inggris; label tombol menyebutkan `PDF, English`.
+- `npm audit` melaporkan 5 advisory (3 moderate, 2 high) pada dependensi transitif `astro` (`svgo` → `css-what`/`domutils`). Perbaikan yang ditawarkan npm adalah downgrade Astro ke 5.15.9; tidak diterapkan. Paket itu dipakai saat build, bukan untuk memproses HTML pengguna saat runtime.
+- Ikon yang terlihat hanya berupa elemen tipografis dan garis menu; tidak ada library ikon atau aset stok. Font Public Sans memakai lisensi OFL di `public/fonts/OFL-PublicSans.txt`.

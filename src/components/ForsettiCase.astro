@@ -1,0 +1,321 @@
+---
+import { Picture } from 'astro:assets';
+import forsettiDashboard from '../assets/work/forsetti-dashboard.png';
+import { profile } from '../data/profile';
+import { formatMonthYear, type Locale } from '../i18n';
+import type { Dictionary } from '../i18n/en';
+import ReconciliationFlow from './graphics/ReconciliationFlow.astro';
+
+interface Props {
+  locale: Locale;
+  t: Dictionary;
+}
+
+const { locale, t } = Astro.props;
+const project = profile.projects.forsetti;
+const copy = t.forsetti;
+---
+
+<section
+  id="forsetti"
+  class="section section--dark case case--forsetti on-dark"
+  aria-labelledby="forsetti-title"
+>
+  <div class="wrap">
+    <div class="case-top">
+      <div class="case-heading" data-reveal>
+        <h2 id="forsetti-title" class="case-name">{project.name}</h2>
+        <p class="case-meta">
+          {copy.descriptor} <span aria-hidden="true">·</span>{' '}
+          <span class="case-period">{formatMonthYear(project.period, locale)}</span>
+        </p>
+        <dl class="case-stack">
+          <dt class="small-label">{copy.stackLabel}</dt>
+          <dd>{project.stack.join(' · ')}</dd>
+        </dl>
+      </div>
+
+      <div class="case-intro" data-reveal>
+        <p class="case-lead">{copy.lead}</p>
+        <div class="case-actions">
+          {
+            project.live && (
+              <a class="btn btn--accent" href={project.live} target="_blank" rel="noopener noreferrer">
+                {copy.live} <span class="sr-only">&nbsp;{t.a11y.externalSr}</span>
+              </a>
+            )
+          }
+          <a
+            class={project.live ? 'btn btn--outline-light' : 'btn btn--accent'}
+            href={project.source}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {copy.source} <span class="sr-only">&nbsp;{t.a11y.externalSr}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot-row">
+      <figure class="shot" data-reveal>
+        <div class="shot-frame">
+          <Picture
+            src={forsettiDashboard}
+            formats={['avif', 'webp']}
+            fallbackFormat="webp"
+            widths={[640, 960, 1280, 1600]}
+            sizes="(max-width: 900px) calc(100vw - 2.5rem), 60vw"
+            alt={copy.shotAlt}
+            loading="lazy"
+          />
+        </div>
+        <figcaption>{copy.shotCaption}</figcaption>
+      </figure>
+
+      <aside class="load" aria-labelledby="forsetti-load-title" data-reveal style="--reveal-delay: 90ms">
+        <h3 id="forsetti-load-title" class="load-title">{copy.load.label}</h3>
+        <p class="load-primary">{copy.load.primary}</p>
+        <ul class="load-list">
+          <li>{copy.load.p95}</li>
+          <li>{copy.load.axe}</li>
+        </ul>
+        <p class="load-note">{copy.load.note}</p>
+      </aside>
+    </div>
+
+    <div class="case-diagram">
+      <ReconciliationFlow diagram={copy.diagram} />
+    </div>
+
+    <div class="case-features" data-reveal>
+      <h3 class="subhead">{copy.featureHeading}</h3>
+      <ul class="feature-rows">
+        {
+          copy.features.map((feature) => (
+            <li class="feature">
+              <h4>{feature.title}</h4>
+              <p>{feature.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .case--forsetti {
+    padding-block: clamp(4rem, 6.5vw, 5.75rem);
+  }
+
+  .case-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+  }
+
+  .case-name {
+    color: var(--light);
+    font-size: clamp(3.4rem, 8.8vw, 9rem);
+    font-weight: 650;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+
+  .case-meta {
+    margin-top: 1rem;
+    color: var(--light-muted);
+    font-size: 1rem;
+    line-height: 1.4;
+  }
+
+  .case-period {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .case-stack {
+    display: grid;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+  }
+
+  .case-stack dd {
+    max-inline-size: 42ch;
+    color: var(--light);
+    font-size: 0.92rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+  }
+
+  .case-lead {
+    margin-bottom: 1.5rem;
+    color: var(--light);
+    font-size: clamp(1.25rem, 1.75vw, 1.65rem);
+    font-weight: 480;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+    text-wrap: pretty;
+  }
+
+  .case-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+  }
+
+  .shot-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 2.5vw, 2.25rem);
+    align-items: stretch;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .shot {
+    margin: 0;
+  }
+
+  .shot-frame {
+    overflow: hidden;
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-m);
+    background: var(--paper-raised);
+  }
+
+  .shot-frame :global(img) {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    object-position: top left;
+  }
+
+  .shot figcaption {
+    margin-top: 0.75rem;
+    color: var(--light-muted);
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .load {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.25rem, 2vw, 1.75rem);
+    border: 1px solid var(--line-dark-strong);
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+  }
+
+  .load-title {
+    color: var(--light-muted);
+    font-size: 0.875rem;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .load-primary {
+    color: var(--light);
+    font-size: clamp(1.55rem, 2.35vw, 2.25rem);
+    font-weight: 640;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+
+  .load-list {
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .load-list li {
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--line-dark);
+    color: var(--light);
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+
+  .load-list li:first-child {
+    color: var(--accent-on-dark);
+    font-weight: 630;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .load-note {
+    color: var(--light-muted);
+    font-size: 0.87rem;
+    line-height: 1.45;
+    text-wrap: pretty;
+  }
+
+  .case-diagram {
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+
+  .case-features .subhead {
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+    color: var(--light);
+  }
+
+  .feature-rows {
+    border-top: 1px solid var(--line-dark-strong);
+  }
+
+  .feature {
+    display: grid;
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.6fr);
+    gap: 0.5rem 2rem;
+    align-items: start;
+    padding-block: clamp(1rem, 1.7vw, 1.4rem);
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .feature h4 {
+    color: var(--light);
+    font-size: 1.08rem;
+    font-weight: 650;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .feature p {
+    max-inline-size: 68ch;
+    color: var(--light-muted);
+    font-size: 0.96rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  @media (max-width: 900px) {
+    .case-top {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .case-name {
+      font-size: min(clamp(3.4rem, 15vw, 7rem), 15vw);
+    }
+
+    .shot-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .load {
+      gap: 1.1rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .feature {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.35rem;
+    }
+  }
+</style>

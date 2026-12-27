@@ -1,0 +1,277 @@
+---
+import type { Dictionary } from '../../i18n/en';
+
+interface Props {
+  diagram: Dictionary['forsetti']['diagram'];
+}
+
+const { diagram } = Astro.props;
+---
+
+<figure class="recon" data-reveal data-draw>
+  <figcaption class="diagram-head">
+    <h3 class="diagram-title">{diagram.heading}</h3>
+    <p class="diagram-caption">{diagram.caption}</p>
+  </figcaption>
+
+  <div class="recon-board" role="group" aria-label={diagram.boardAria}>
+    <div class="recon-layers">
+      {
+        diagram.layers.map((layer) => (
+          <div class="recon-layer">
+            <p class="layer-name">{layer.name}</p>
+            <p class="layer-detail">{layer.detail}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="recon-merge" aria-hidden="true">
+      <svg viewBox="0 0 120 240" preserveAspectRatio="none" fill="none">
+        <path
+          class="flow-line"
+          pathLength="1"
+          d="M0 40 C 64 40 56 80 120 80"
+          style="--draw-delay: 80ms"></path>
+        <path
+          class="flow-line"
+          pathLength="1"
+          d="M0 120 C 64 120 56 80 120 80"
+          style="--draw-delay: 180ms"></path>
+        <path
+          class="flow-line"
+          pathLength="1"
+          d="M0 200 C 64 200 56 80 120 80"
+          style="--draw-delay: 280ms"></path>
+      </svg>
+    </div>
+
+    <div class="recon-core">
+      <p class="core-title">{diagram.coreTitle}</p>
+      <ul class="core-steps">
+        {diagram.coreSteps.map((step) => <li>{step}</li>)}
+      </ul>
+    </div>
+
+    <div class="recon-out">
+      <p class="out-label">{diagram.outLabel}</p>
+      <ul class="out-list">
+        {diagram.outputs.map((output) => <li>{output}</li>)}
+      </ul>
+    </div>
+  </div>
+</figure>
+
+<style>
+  .recon {
+    margin: 0;
+  }
+
+  .diagram-head {
+    display: grid;
+    gap: 0.65rem;
+    margin-bottom: clamp(1.25rem, 2vw, 1.75rem);
+  }
+
+  .diagram-title {
+    color: var(--light);
+    font-size: clamp(1.5rem, 2.1vw, 2rem);
+    font-weight: 650;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+  }
+
+  .diagram-caption {
+    max-inline-size: 62ch;
+    color: var(--light-muted);
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  .recon-board {
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) clamp(2.5rem, 5vw, 4.75rem) minmax(0, 1.2fr);
+    row-gap: 0.65rem;
+    padding: min(clamp(1rem, 2.2vw, 2rem), 5vw);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius-m);
+    background: var(--ink-2);
+  }
+
+  .recon-layers {
+    display: grid;
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    grid-template-rows: repeat(3, 1fr);
+    gap: 0.65rem;
+  }
+
+  .recon-layer {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.25rem;
+    min-inline-size: 0;
+    padding: min(0.9rem, 4vw) min(1rem, 5vw);
+    border: 1px solid var(--line-dark-strong);
+    border-radius: 4px;
+    background: var(--ink);
+  }
+
+  .layer-name {
+    color: var(--light);
+    font-size: 1.05rem;
+    font-weight: 650;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    overflow-wrap: anywhere;
+  }
+
+  .layer-detail {
+    color: var(--light-muted);
+    font-size: 0.87rem;
+    line-height: 1.35;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+  }
+
+  .recon-merge {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    min-block-size: 0;
+  }
+
+  .recon-merge svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  .recon-merge path {
+    fill: none;
+    stroke: var(--accent-on-dark);
+    stroke-width: 1.5;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .recon-core {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    gap: 1rem;
+    padding: min(clamp(1.1rem, 2vw, 1.6rem), 5vw);
+    border-radius: 4px;
+    background: var(--accent);
+    color: var(--ink);
+  }
+
+  .core-title {
+    font-size: clamp(1.5rem, 2.3vw, 2.1rem);
+    font-weight: 680;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+  }
+
+  .core-steps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
+    font-size: 0.9rem;
+    font-weight: 560;
+    line-height: 1.3;
+  }
+
+  .core-steps li {
+    padding-top: 0.4rem;
+    border-top: 1px solid rgba(20, 22, 19, 0.32);
+    overflow-wrap: anywhere;
+  }
+
+  .recon-out {
+    position: relative;
+    grid-column: 3;
+    grid-row: 3;
+    padding: min(0.9rem, 4vw) min(1rem, 5vw);
+    border: 1px solid var(--line-dark-strong);
+    border-radius: 4px;
+  }
+
+  .recon-out::before {
+    content: '';
+    position: absolute;
+    top: calc(-0.65rem - 1px);
+    left: 1.5rem;
+    inline-size: 1px;
+    block-size: 0.65rem;
+    background: var(--accent-on-dark);
+  }
+
+  .out-label {
+    margin-bottom: 0.4rem;
+    color: var(--light-muted);
+    font-size: 0.8125rem;
+    font-weight: 650;
+    line-height: 1.3;
+  }
+
+  .out-list {
+    display: flex;
+    flex-wrap: wrap;
+    color: var(--light);
+    font-size: 0.92rem;
+    line-height: 1.45;
+  }
+
+  .out-list li {
+    overflow-wrap: anywhere;
+  }
+
+  .out-list li:not(:last-child)::after {
+    content: '/';
+    margin-inline: 0.4rem;
+    color: var(--accent-on-dark);
+  }
+
+  @media (max-width: 760px) {
+    .recon-board {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.65rem;
+    }
+
+    .core-title {
+      font-size: min(clamp(1.5rem, 2.3vw, 2.1rem), 10vw);
+    }
+
+    .recon-layers,
+    .recon-core,
+    .recon-out {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .recon-layers {
+      order: 1;
+    }
+
+    .recon-core {
+      order: 2;
+    }
+
+    .recon-out {
+      order: 3;
+    }
+
+    .recon-merge {
+      display: none;
+    }
+
+    .core-steps {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+  }
+</style>
