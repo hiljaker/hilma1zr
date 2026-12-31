@@ -1,0 +1,22 @@
+services:
+  hzr-web:
+    build:
+      context: ./src
+      dockerfile: deploy/home-server/Dockerfile
+      args:
+        SITE_URL: "https://hzr.web.id"
+    container_name: hzr-web
+    restart: unless-stopped
+    expose:
+      - "80"
+    networks:
+      - backend
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  backend:
+    external: true

@@ -21,19 +21,27 @@ Port `4321` dipakai agar tidak bentrok dengan preview lokal PayManeSayMane (`300
 
 ### Deploy
 
-Output statis ada di `dist/`. Untuk Vercel atau host statis lain, jalankan `npm run build`.
+Produksi berjalan di home server `tabebuya` lewat Cloudflare Tunnel, sama seperti FORSETTI dan PayManeSayMane:
 
-Set `SITE_URL` saat build untuk mengaktifkan canonical, `hreflang`, `og:url`, dan `og:image`:
+- `https://hzr.web.id` → Caddy `:8088` → container `hzr-web:80`
+- `https://www.hzr.web.id` → redirect 308 ke apex
+- Detail topologi, setup, dan operasi ada di [`deploy/home-server/README.md`](deploy/home-server/README.md).
+- Deploy ulang dari server: `/opt/stacks/hzr/src/deploy/home-server/deploy.sh`.
+
+Image Docker membangun situs dengan `SITE_URL=https://hzr.web.id` sehingga canonical, `hreflang`, `og:url`, dan `og:image` memakai domain produksi. Untuk build manual:
 
 ```sh
-SITE_URL='https://domain-anda.com' npm run build
+SITE_URL='https://hzr.web.id' npm run build
 ```
 
 Tanpa `SITE_URL`, halaman tetap terbangun normal; hanya tag yang butuh URL absolut yang dilewati. `public/og.png` adalah kartu 1200 × 630 yang dipakai ketika `SITE_URL` tersedia.
 
+Vercel tidak dipakai untuk domain produksi. Jika suatu saat perlu deploy statis ke Vercel atau host lain, output ada di `dist/` dan build command-nya `npm run build`.
+
 ## Struktur
 
 ```text
+deploy/home-server/   Dockerfile, Caddyfile, compose, deploy.sh, panduan tabebuya
 public/
   cv/                  PDF CV asli
   fonts/               Public Sans variable + lisensi OFL

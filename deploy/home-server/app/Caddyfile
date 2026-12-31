@@ -1,0 +1,18 @@
+:80 {
+	root * /srv
+
+	respond /healthz "ok" 200
+
+	header {
+		-Server
+		Cache-Control "no-cache"
+	}
+
+	@assets path /_astro/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	@media path /fonts/* /og.png /favicon.svg /cv/*
+	header @media Cache-Control "public, max-age=604800"
+
+	file_server
+}

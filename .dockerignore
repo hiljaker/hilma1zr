@@ -1,0 +1,9 @@
+.git
+.github
+.astro
+.vercel
+.env*
+node_modules
+dist
+.DS_Store
+README.md
