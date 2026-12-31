@@ -57,7 +57,7 @@ internet
    }
 
    http://www.hzr.web.id:8088 {
-   	redir https://hzr.web.id{uri} permanent
+   	redir https://hzr.web.id{uri} 308
    }
    ```
 

@@ -5,7 +5,6 @@
 
 	header {
 		-Server
-		Cache-Control "no-cache"
 	}
 
 	@assets path /_astro/*
@@ -13,6 +12,11 @@
 
 	@media path /fonts/* /og.png /favicon.svg /cv/*
 	header @media Cache-Control "public, max-age=604800"
+
+	@html {
+		not path /_astro/* /fonts/* /og.png /favicon.svg /cv/* /healthz
+	}
+	header @html Cache-Control "no-cache"
 
 	file_server
 }
