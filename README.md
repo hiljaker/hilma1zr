@@ -2,8 +2,9 @@
 
 Web CV dua bahasa yang menampilkan pengalaman kerja dan dua studi kasus utama, **PayManeSayMane** dan **FORSETTI**. Dibangun dengan Astro sebagai situs statis: tanpa framework UI, tanpa CMS, dan tanpa backend.
 
-- English: `/`
-- Bahasa Indonesia: `/id/`
+- Produksi: **https://hzr.web.id**
+- English: `/` → https://hzr.web.id/
+- Bahasa Indonesia: `/id/` → https://hzr.web.id/id/
 
 ## Menjalankan
 
@@ -126,8 +127,9 @@ Dua tautan dari CV tidak dijadikan tautan aktif karena bermasalah saat diperiksa
 - Pemeriksaan layout 320–1920 px di kedua locale: tidak ada overflow horizontal, gambar termuat, anchor internal valid, tidak ada ID ganda.
 - Reflow 320 px dengan ukuran font root 20 px dan 32 px: tidak ada overflow horizontal.
 - Uji manual keyboard, menu mobile, ganti bahasa dengan hash, salin email, reduced motion, dan tanpa JavaScript.
+- Produksi (1 Januari 2027, `https://hzr.web.id`): `/`, `/id/`, `/healthz`, `/og.png`, `/robots.txt`, dan `/cv/hilmawan-zaky-rukmana-cv.pdf` membalas 200; canonical dan `og:image` mengarah ke `https://hzr.web.id`; aset `/_astro/*` memakai `Cache-Control: immutable`; `www.hzr.web.id` membalas 308 ke apex; sertifikat Let's Encrypt valid; tidak ada error console di browser; `paymanesaymane.hzr.web.id` dan `forsetti.hzr.web.id` tetap 200.
 
-Skor dan hasil di atas berasal dari build lokal; angka Lighthouse bisa berbeda tergantung jaringan dan mesin.
+Skor Lighthouse berasal dari build lokal; angka bisa berbeda tergantung jaringan dan mesin.
 
 ## Catatan dan batasan
 
