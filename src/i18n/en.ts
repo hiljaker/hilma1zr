@@ -83,7 +83,7 @@ const en = {
       },
       {
         title: 'Auth and deployment',
-        body: 'Argon2id authentication with HttpOnly session cookies. Web on Vercel, API on Render, Neon PostgreSQL.',
+        body: 'Argon2id authentication with HttpOnly session cookies. Web, API, and PostgreSQL run on a home server with Docker Compose, Caddy, and a Cloudflare Tunnel.',
       },
     ],
     diagram: {
@@ -114,7 +114,7 @@ const en = {
       },
       {
         label: 'Load and deploy',
-        text: 'API load tests. Web on Vercel, API on Render, Neon PostgreSQL.',
+        text: 'API load tests. Self-hosted on a home server behind a Cloudflare Tunnel, with automatic deploys from GitHub Actions.',
       },
     ],
   },
@@ -131,7 +131,7 @@ const en = {
       primary: '22 runs in 1m 42s',
       p95: 'p95 43.5 ms',
       axe: '0 critical or serious axe violations',
-      note: 'Also verified with concurrency and E2E tests.',
+      note: 'Also verified with concurrency and E2E tests. Self-hosted on a home server with Docker Compose, Caddy, and a Cloudflare Tunnel.',
     },
     featureHeading: 'Built for the awkward cases',
     features: [

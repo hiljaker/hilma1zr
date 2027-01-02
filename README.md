@@ -90,11 +90,12 @@ Astro mengubahnya menjadi AVIF/WebP responsif saat build. Jika UI produk berubah
 
 Diagram di `src/components/graphics/` dibuat dengan HTML/CSS dan SVG, bukan gambar, sehingga teksnya tetap terbaca dan bisa disusun ulang di mobile.
 
-## Status tautan (27 Desember 2026)
+## Status tautan (1 Januari 2027)
 
 Tautan yang dipakai di halaman:
 
-- `https://paymanesaymane.vercel.app/` — 200
+- `https://paymanesaymane.hzr.web.id/` — 200
+- `https://forsetti.hzr.web.id/` — 200 (diperiksa ulang di `/login`, 1 Januari 2027)
 - `https://github.com/hiljaker/paymanesaymane` — 200
 - `https://github.com/hiljaker/forsetti` — 200
 - `https://github.com/hiljaker` — 200
@@ -104,9 +105,8 @@ Tautan yang dipakai di halaman:
 - Verifikasi Coursera untuk dua kursus Go — 200
 - `https://www.linkedin.com/in/hilmawanzr` — dibiarkan; LinkedIn membalas `999` ke `curl` (bot protection), jadi tidak bisa diverifikasi lewat CLI.
 
-Dua tautan dari CV tidak dijadikan tautan aktif karena bermasalah saat diperiksa:
+Tautan dari CV yang tidak dijadikan tautan aktif:
 
-- **FORSETTI live app** (`https://forsetti.vercel.app/`) membalas HTTP 500 di `/login` dengan pesan bahwa API atau sesi bermasalah. Tombol live disembunyikan; tombol utama studi kasus FORSETTI adalah **View source**. Untuk mengaktifkan kembali, isi `live` di `profile.projects.forsetti` dengan URL tersebut; tombol akan muncul otomatis.
 - **`pcn.purwadhika.com`** dan **`corporate.purwadhika.com`** tidak menjawab DNS. Keduanya tetap terdaftar sebagai produk di bagian pengalaman, tetapi dirender sebagai teks tanpa tautan. Isi `url` di `profile.products` jika domainnya aktif kembali.
 
 ## Aksesibilitas dan perilaku
@@ -116,7 +116,7 @@ Dua tautan dari CV tidak dijadikan tautan aktif karena bermasalah saat diperiksa
 - Semua konten tetap tampil tanpa JavaScript. Tombol salin email hanya muncul saat JavaScript aktif.
 - Animasi memakai `prefers-reduced-motion`; tanpa JavaScript, garis diagram langsung tampil.
 - Salin email memakai Clipboard API dan mengumumkan hasil lewat `aria-live`; bila gagal, alamat tetap bisa dipilih manual.
-- Tidak ada nomor telepon di halaman. Nomor telepon tetap ada di PDF CV asli yang diunduh; salinan PDF di `public/cv/` identik dengan lampiran (`sha256 30e13ae1…3124b38`).
+- Tidak ada nomor telepon di halaman. Nomor telepon tetap ada di PDF CV asli yang diunduh; salinan PDF di `public/cv/` identik dengan lampiran (`sha256 bf55807b…08570a5a`).
 
 ## Verifikasi yang sudah dijalankan
 

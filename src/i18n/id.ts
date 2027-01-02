@@ -85,7 +85,7 @@ const id = {
       },
       {
         title: 'Autentikasi dan deployment',
-        body: 'Autentikasi Argon2id dengan cookie sesi HttpOnly. Web di Vercel, API di Render, PostgreSQL di Neon.',
+        body: 'Autentikasi Argon2id dengan cookie sesi HttpOnly. Web, API, dan PostgreSQL berjalan di home server dengan Docker Compose, Caddy, dan Cloudflare Tunnel.',
       },
     ],
     diagram: {
@@ -116,7 +116,7 @@ const id = {
       },
       {
         label: 'Beban dan deployment',
-        text: 'API load test. Web di Vercel, API di Render, PostgreSQL di Neon.',
+        text: 'API load test. Self-hosted di home server di balik Cloudflare Tunnel, dengan deploy otomatis dari GitHub Actions.',
       },
     ],
   },
@@ -133,7 +133,7 @@ const id = {
       primary: '22 run dalam 1 menit 42 detik',
       p95: 'p95 43,5 ms',
       axe: '0 pelanggaran kritis atau serius dari axe',
-      note: 'Juga diverifikasi dengan concurrency test dan E2E test.',
+      note: 'Juga diverifikasi dengan concurrency test dan E2E test. Self-hosted di home server dengan Docker Compose, Caddy, dan Cloudflare Tunnel.',
     },
     featureHeading: 'Dibangun untuk kasus yang merepotkan',
     features: [

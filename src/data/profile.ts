@@ -12,7 +12,7 @@ export const profile = {
     paymane: {
       name: 'PayManeSayMane',
       period: '2026-12',
-      live: 'https://paymanesaymane.vercel.app/',
+      live: 'https://paymanesaymane.hzr.web.id/',
       source: 'https://github.com/hiljaker/paymanesaymane',
       stack: [
         'Go',
@@ -29,8 +29,7 @@ export const profile = {
     forsetti: {
       name: 'FORSETTI',
       period: '2026-12',
-      // forsetti.vercel.app/login returned HTTP 500 on 27 Dec 2026; re-enable when the API is back.
-      live: null,
+      live: 'https://forsetti.hzr.web.id/',
       source: 'https://github.com/hiljaker/forsetti',
       stack: [
         'Go',
@@ -198,6 +197,9 @@ export const profile = {
         'GitHub',
         'Jira',
         'Docker',
+        'Docker Compose',
+        'Caddy',
+        'Cloudflare Tunnel',
         'Playwright',
         'Vercel',
         'Render',
