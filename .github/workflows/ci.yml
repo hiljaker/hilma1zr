@@ -1,0 +1,55 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_URL: https://profile.hzr.web.id
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+      - name: Astro check
+        run: npm run check
+      - name: Build
+        run: npm run build
+      - name: Verify build output
+        run: |
+          test -f dist/index.html
+          test -f dist/id/index.html
+          test -f dist/og.png
+          test -f dist/cv/hilmawan-zaky-rukmana-cv.pdf
+          grep -q '<link rel="canonical" href="https://profile.hzr.web.id/">' dist/index.html
+          grep -q '<link rel="canonical" href="https://profile.hzr.web.id/id/">' dist/id/index.html
+      - name: Validate deploy scripts
+        run: |
+          sh -n deploy/home-server/deploy.sh
+          sh -n deploy/home-server/auto-deploy.sh
+      - name: Validate Compose file
+        run: |
+          tmp="$(mktemp -d)"
+          ln -s "$PWD" "$tmp/src"
+          cp deploy/home-server/app/compose.yaml "$tmp/compose.yaml"
+          docker compose -f "$tmp/compose.yaml" config --quiet
+      - name: Validate Caddyfile
+        run: docker run --rm -v "$PWD/deploy/home-server/app/Caddyfile:/etc/caddy/Caddyfile:ro" caddy:2.11-alpine caddy validate --config /etc/caddy/Caddyfile

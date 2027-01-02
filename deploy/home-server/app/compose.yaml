@@ -4,13 +4,13 @@ services:
       context: ./src
       dockerfile: deploy/home-server/Dockerfile
       args:
-        SITE_URL: "https://hzr.web.id"
+        SITE_URL: "https://profile.hzr.web.id"
     container_name: hzr-web
     restart: unless-stopped
     expose:
       - "80"
     networks:
-      - backend
+      - app_hzr
     logging:
       driver: json-file
       options:
@@ -18,5 +18,5 @@ services:
         max-file: "3"
 
 networks:
-  backend:
+  app_hzr:
     external: true

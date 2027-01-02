@@ -2,9 +2,10 @@
 
 Web CV dua bahasa yang menampilkan pengalaman kerja dan dua studi kasus utama, **PayManeSayMane** dan **FORSETTI**. Dibangun dengan Astro sebagai situs statis: tanpa framework UI, tanpa CMS, dan tanpa backend.
 
-- Produksi: **https://hzr.web.id**
-- English: `/` → https://hzr.web.id/
-- Bahasa Indonesia: `/id/` → https://hzr.web.id/id/
+- Produksi: **https://profile.hzr.web.id**
+- English: `/` → https://profile.hzr.web.id/
+- Bahasa Indonesia: `/id/` → https://profile.hzr.web.id/id/
+- Domain lama `https://hzr.web.id` dan `https://www.hzr.web.id` redirect 308 ke `https://profile.hzr.web.id`.
 
 ## Menjalankan
 
@@ -24,25 +25,33 @@ Port `4321` dipakai agar tidak bentrok dengan preview lokal PayManeSayMane (`300
 
 Produksi berjalan di home server `tabebuya` lewat Cloudflare Tunnel, sama seperti FORSETTI dan PayManeSayMane:
 
-- `https://hzr.web.id` → Caddy `:8088` → container `hzr-web:80`
-- `https://www.hzr.web.id` → redirect 308 ke apex
+- `https://profile.hzr.web.id` → Caddy `:8088` → container `hzr-web:80` (network `app_hzr`)
+- `https://hzr.web.id` dan `https://www.hzr.web.id` → redirect 308 ke `https://profile.hzr.web.id`
 - Detail topologi, setup, dan operasi ada di [`deploy/home-server/README.md`](deploy/home-server/README.md).
-- Deploy ulang dari server: `/opt/stacks/hzr/src/deploy/home-server/deploy.sh`.
+- Deploy manual dari server: `/opt/stacks/hzr/src/deploy/home-server/deploy.sh`.
 
-Image Docker membangun situs dengan `SITE_URL=https://hzr.web.id` sehingga canonical, `hreflang`, `og:url`, dan `og:image` memakai domain produksi. Untuk build manual:
+Image Docker membangun situs dengan `SITE_URL=https://profile.hzr.web.id` sehingga canonical, `hreflang`, `og:url`, dan `og:image` memakai domain produksi. Untuk build manual:
 
 ```sh
-SITE_URL='https://hzr.web.id' npm run build
+SITE_URL='https://profile.hzr.web.id' npm run build
 ```
 
 Tanpa `SITE_URL`, halaman tetap terbangun normal; hanya tag yang butuh URL absolut yang dilewati. `public/og.png` adalah kartu 1200 × 630 yang dipakai ketika `SITE_URL` tersedia.
+
+#### CI dan auto deploy
+
+- `.github/workflows/ci.yml` berjalan pada push ke `main`, pull request, dan `workflow_dispatch`: `npm ci`, `npm run check`, `npm run build` dengan `SITE_URL` produksi, verifikasi output build, validasi script deploy, Compose, dan Caddyfile.
+- Di `tabebuya`, cron tiap menit menjalankan `deploy/home-server/auto-deploy.sh`. Agent menunggu workflow **CI** untuk SHA terbaru `main` selesai dengan status sukses, baru menjalankan `deploy.sh`. CI gagal atau masih berjalan berarti tidak ada deploy.
+- State dan log: `/opt/stacks/hzr/last-deployed-sha`, `last-failed-sha`, dan `auto-deploy.log`.
+- Cron memakai GitHub API publik tanpa token; repo harus tetap publik. Jika repo dijadikan privat, tambahkan token GitHub ke environment cron.
 
 Vercel tidak dipakai untuk domain produksi. Jika suatu saat perlu deploy statis ke Vercel atau host lain, output ada di `dist/` dan build command-nya `npm run build`.
 
 ## Struktur
 
 ```text
-deploy/home-server/   Dockerfile, Caddyfile, compose, deploy.sh, panduan tabebuya
+.github/workflows/     CI: check, build, validasi deploy (trigger auto-deploy)
+deploy/home-server/   Dockerfile, Caddyfile, compose, deploy.sh, auto-deploy.sh, panduan tabebuya
 public/
   cv/                  PDF CV asli
   fonts/               Public Sans variable + lisensi OFL

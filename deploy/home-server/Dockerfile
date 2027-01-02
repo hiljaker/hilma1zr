@@ -9,7 +9,7 @@ RUN npm ci --no-audit --no-fund
 
 COPY . .
 
-ARG SITE_URL=https://hzr.web.id
+ARG SITE_URL=https://profile.hzr.web.id
 ENV SITE_URL=${SITE_URL}
 RUN npm run build
 
