@@ -43,6 +43,7 @@ Tanpa `SITE_URL`, halaman tetap terbangun normal; hanya tag yang butuh URL absol
 - `.github/workflows/ci.yml` berjalan pada push ke `main`, pull request, dan `workflow_dispatch`: `npm ci`, `npm run check`, `npm run build` dengan `SITE_URL` produksi, verifikasi output build, validasi script deploy, Compose, dan Caddyfile.
 - Di `tabebuya`, cron tiap menit menjalankan `deploy/home-server/auto-deploy.sh`. Agent menunggu workflow **CI** untuk SHA terbaru `main` selesai dengan status sukses, baru menjalankan `deploy.sh`. CI gagal atau masih berjalan berarti tidak ada deploy.
 - State dan log: `/opt/stacks/hzr/last-deployed-sha`, `last-failed-sha`, dan `auto-deploy.log`.
+- Status 3 Januari 2027: workflow CI lulus dan cron auto-deploy aktif di `tabebuya`.
 - Cron memakai GitHub API publik tanpa token; repo harus tetap publik. Jika repo dijadikan privat, tambahkan token GitHub ke environment cron.
 
 Vercel tidak dipakai untuk domain produksi. Jika suatu saat perlu deploy statis ke Vercel atau host lain, output ada di `dist/` dan build command-nya `npm run build`.
