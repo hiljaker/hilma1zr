@@ -9,10 +9,10 @@ internet
   └─ https://profile.hzr.web.id      (Cloudflare edge, HTTPS otomatis)
        └─ Cloudflare Tunnel "tabebuya" (cloudflared, network ingress)
             └─ Caddy :8088             (ingress + app_hzr, routing berdasarkan Host)
-                 ├─ profile.hzr.web.id → hzr-web:80  (Caddy statis, hasil build Astro)
-                 ├─ hzr.web.id         → redirect 308 ke https://profile.hzr.web.id
-                 └─ www.hzr.web.id     → redirect 308 ke https://profile.hzr.web.id
+                 └─ profile.hzr.web.id → hzr-web:80  (Caddy statis, hasil build Astro)
 ```
+
+`hzr.web.id` dan `www.hzr.web.id` bukan bagian dari deployment ini; keduanya bebas dipakai untuk hal lain dan tidak diarahkan ke tunnel `tabebuya`.
 
 - Image `hzr-web` dibangun multi-stage: `node:24-alpine` menjalankan `npm ci` dan `npm run build` dengan `SITE_URL=https://profile.hzr.web.id`, lalu `dist/` disajikan `caddy:2.11-alpine`.
 - `hzr-web` hanya ada di network `app_hzr` dan hanya meng-`expose` port 80; tidak ada port yang dibuka ke host. Caddy juga terhubung ke `app_hzr`.
@@ -29,7 +29,7 @@ internet
   last-failed-sha       # state auto-deploy
   auto-deploy.log       # log deploy otomatis
 /opt/stacks/caddy/
-  Caddyfile             # host profile.hzr.web.id + redirect hzr.web.id/www
+  Caddyfile             # host profile.hzr.web.id
 /opt/stacks/cloudflared/
   .env                  # TUNNEL_TOKEN (secret, chmod 600, tidak di-commit)
 ```
@@ -59,14 +59,6 @@ internet
 
    	reverse_proxy hzr-web:80
    }
-
-   http://hzr.web.id:8088 {
-   	redir https://profile.hzr.web.id{uri} 308
-   }
-
-   http://www.hzr.web.id:8088 {
-   	redir https://profile.hzr.web.id{uri} 308
-   }
    ```
 
    Validasi dan reload Caddy:
@@ -82,7 +74,7 @@ internet
    | --- | --- | --- | --- |
    | `profile` | `hzr.web.id` | kosong | `http://caddy:8088` |
 
-   Pertahankan public hostname `hzr.web.id` dan `www.hzr.web.id` yang sudah ada agar keduanya bisa redirect ke `profile.hzr.web.id`. Cloudflare otomatis membuat CNAME proxied untuk ketiganya ke `fffbd449-de5a-439f-828a-3df4a710cf47.cfargotunnel.com`.
+   Public hostname `hzr.web.id` dan `www.hzr.web.id` tidak boleh ada di tunnel `tabebuya`; hapus keduanya jika masih terpasang, lalu hapus juga record DNS `@` dan `www` yang mengarah ke tunnel agar kedua nama itu bebas. Cloudflare otomatis membuat CNAME proxied untuk `profile` ke `fffbd449-de5a-439f-828a-3df4a710cf47.cfargotunnel.com`.
 
 4. Deploy pertama:
 
@@ -145,8 +137,6 @@ curl -sSI -H 'Host: profile.hzr.web.id' http://127.0.0.1:8088/ | head
 # publik
 curl -sSI https://profile.hzr.web.id/ | head
 curl -sS https://profile.hzr.web.id/healthz
-curl -sSI https://hzr.web.id/ | head
-curl -sSI https://www.hzr.web.id/ | head
 ```
 
 Verifikasi juga:
@@ -154,5 +144,5 @@ Verifikasi juga:
 - `https://profile.hzr.web.id/` dan `https://profile.hzr.web.id/id/` mengembalikan 200.
 - `https://profile.hzr.web.id/og.png` dan `.../cv/hilmawan-zaky-rukmana-cv.pdf` mengembalikan 200.
 - View Source memuat `<link rel="canonical" href="https://profile.hzr.web.id/">` dan `og:image` absolut.
-- `hzr.web.id` dan `www.hzr.web.id` membalas 308 ke `https://profile.hzr.web.id`.
+- `hzr.web.id` dan `www.hzr.web.id` tidak lagi resolve ke tunnel ini.
 - `/healthz` mengembalikan `ok`.

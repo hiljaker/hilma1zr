@@ -5,7 +5,7 @@ Web CV dua bahasa yang menampilkan pengalaman kerja dan dua studi kasus utama, *
 - Produksi: **https://profile.hzr.web.id**
 - English: `/` → https://profile.hzr.web.id/
 - Bahasa Indonesia: `/id/` → https://profile.hzr.web.id/id/
-- Domain lama `https://hzr.web.id` dan `https://www.hzr.web.id` redirect 308 ke `https://profile.hzr.web.id`.
+- `hzr.web.id` dan `www.hzr.web.id` tidak dipakai project ini; keduanya bebas untuk keperluan lain.
 
 ## Menjalankan
 
@@ -26,7 +26,7 @@ Port `4321` dipakai agar tidak bentrok dengan preview lokal PayManeSayMane (`300
 Produksi berjalan di home server `tabebuya` lewat Cloudflare Tunnel, sama seperti FORSETTI dan PayManeSayMane:
 
 - `https://profile.hzr.web.id` → Caddy `:8088` → container `hzr-web:80` (network `app_hzr`)
-- `https://hzr.web.id` dan `https://www.hzr.web.id` → redirect 308 ke `https://profile.hzr.web.id`
+- `hzr.web.id` dan `www.hzr.web.id` tidak di-route ke project ini.
 - Detail topologi, setup, dan operasi ada di [`deploy/home-server/README.md`](deploy/home-server/README.md).
 - Deploy manual dari server: `/opt/stacks/hzr/src/deploy/home-server/deploy.sh`.
 
@@ -137,7 +137,8 @@ Tautan dari CV yang tidak dijadikan tautan aktif:
 - Pemeriksaan layout 320–1920 px di kedua locale: tidak ada overflow horizontal, gambar termuat, anchor internal valid, tidak ada ID ganda.
 - Reflow 320 px dengan ukuran font root 20 px dan 32 px: tidak ada overflow horizontal.
 - Uji manual keyboard, menu mobile, ganti bahasa dengan hash, salin email, reduced motion, dan tanpa JavaScript.
-- Produksi (1 Januari 2027, `https://hzr.web.id`): `/`, `/id/`, `/healthz`, `/og.png`, `/robots.txt`, dan `/cv/hilmawan-zaky-rukmana-cv.pdf` membalas 200; canonical dan `og:image` mengarah ke `https://hzr.web.id`; aset `/_astro/*` memakai `Cache-Control: immutable`; `www.hzr.web.id` membalas 308 ke apex; sertifikat Let's Encrypt valid; tidak ada error console di browser; `paymanesaymane.hzr.web.id` dan `forsetti.hzr.web.id` tetap 200.
+- Produksi (3 Januari 2027, `https://profile.hzr.web.id`): `/`, `/id/`, `/healthz`, `/og.png`, `/robots.txt`, dan `/cv/hilmawan-zaky-rukmana-cv.pdf` membalas 200; canonical, `hreflang`, dan `og:image` mengarah ke `https://profile.hzr.web.id`; aset `/_astro/*` memakai `Cache-Control: immutable`; sertifikat Cloudflare/Let's Encrypt valid; `paymanesaymane.hzr.web.id` dan `forsetti.hzr.web.id` tetap 200.
+- CI GitHub Actions (3 Januari 2027): seluruh step lulus; auto-deploy cron di `tabebuya` berhasil men-deploy commit setelah CI sukses.
 
 Skor Lighthouse berasal dari build lokal; angka bisa berbeda tergantung jaringan dan mesin.
 
